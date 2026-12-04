@@ -1,0 +1,19 @@
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Visual Studio and .NET build outputs
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+
+# Node dependencies and logs
+node_modules/
+npm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db

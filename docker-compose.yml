@@ -1,0 +1,28 @@
+name: contractplatform
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-ContractPlatform_Dev1}
+    volumes:
+      - contractplatform_mssql_data:/var/opt/mssql
+
+  contractplatform.api:
+    image: ${DOCKER_REGISTRY-}contractplatformapi
+    build:
+      context: ./Contract Platform
+      dockerfile: ../Dockerfile.api
+    depends_on:
+      - sqlserver
+
+  documentation:
+    build:
+      context: ./Documentation
+      dockerfile: ../Dockerfile.documentation
+    ports:
+      - "${DOCUMENTATION_PORT:-3000}:80"
+
+volumes:
+  contractplatform_mssql_data:

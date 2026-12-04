@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkdocumentation=self.webpackChunkdocumentation||[]).push([[715],{2715:(e,n,t)=>{t.r(n),t.d(n,{default:()=>c});var a=t(46417);const c=()=>(0,a.jsx)(a.Fragment,{children:"404"})}}]);

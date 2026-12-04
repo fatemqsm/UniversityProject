@@ -1,0 +1,18 @@
+services:
+  sqlserver:
+    container_name: contractplatform-sqlserver
+    ports:
+      - "${MSSQL_PORT:-1433}:1433"
+    restart: unless-stopped
+
+  contractplatform.api:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=ContractPlatform;User Id=sa;Password=${MSSQL_SA_PASSWORD:-ContractPlatform_Dev1};TrustServerCertificate=True"
+      ConnectionStrings__RabbitConnectionString: "192.168.100.148:5672"
+      ConnectionStrings__Redis: "192.168.100.148:6379,password=redis123"
+      RabbitMq__Username: admin
+      RabbitMq__Password: "new*paSSIsveryHar43ds5T%"
+    ports:
+      - "8080:8080"

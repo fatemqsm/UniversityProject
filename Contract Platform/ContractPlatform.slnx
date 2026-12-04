@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="ContractPlatform.Api/ContractPlatform.Api.csproj" />
+  <Project Path="ContractPlatform.Application/ContractPlatform.Application.csproj" />
+  <Project Path="ContractPlatform.Domain/ContractPlatform.Domain.csproj" />
+  <Project Path="ContractPlatform.Infrastructure/ContractPlatform.Infrastructure.csproj" />
+  <Project Path="../docker-compose.dcproj">
+    <Build />
+  </Project>
+</Solution>

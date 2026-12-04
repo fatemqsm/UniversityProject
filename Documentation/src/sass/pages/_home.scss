@@ -1,0 +1,14 @@
+.home__card__details {
+  &-btn {
+    @include flex-row-direction;
+    justify-content: end;
+    text-decoration: unset;
+  }
+  &-pathname {
+    @include flex-row-direction;
+  }
+}
+
+.hidden {
+  display: none;
+}

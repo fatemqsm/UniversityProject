@@ -1,0 +1,16 @@
+$font-size-middle: 17px;
+$font-size-small: 12px;
+$font-size-large: 20px;
+$border-radius: 2px;
+$white: white;
+$black: rgb(0, 0, 0);
+$gray: gray;
+$blue: rgba(3, 83, 184, 1);
+$green: #49cc90;
+:export {
+  blue: $blue;
+  white: $white;
+  black: $black;
+  gray: $gray;
+  green: $green;
+}

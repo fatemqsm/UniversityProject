@@ -1,0 +1,10 @@
+@mixin flex-row-direction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+@mixin flex-column-direction {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}

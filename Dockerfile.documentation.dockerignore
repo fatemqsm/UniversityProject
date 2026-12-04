@@ -1,0 +1,10 @@
+**
+!package.json
+!package-lock.json
+!config-overrides.js
+!.env
+!public/
+!public/**
+!src/
+!src/**
+!nginx.conf
