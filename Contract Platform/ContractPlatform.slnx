@@ -1,8 +1,33 @@
 <Solution>
-  <Project Path="ContractPlatform.Api/ContractPlatform.Api.csproj" />
-  <Project Path="ContractPlatform.Application/ContractPlatform.Application.csproj" />
-  <Project Path="ContractPlatform.Domain/ContractPlatform.Domain.csproj" />
-  <Project Path="ContractPlatform.Infrastructure/ContractPlatform.Infrastructure.csproj" />
+  <Folder Name="/ContractPlatform/">
+    <Project Path="ContractPlatform.Api/ContractPlatform.Api.csproj" />
+    <Project Path="ContractPlatform.Application/ContractPlatform.Application.csproj" />
+    <Project Path="ContractPlatform.Domain/ContractPlatform.Domain.csproj" />
+    <Project Path="ContractPlatform.Infrastructure/ContractPlatform.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/DocumentGenerator/">
+    <Project Path="../Documentation/" Type="Website" DisplayName="Documentation">
+      <BuildType Project="Debug" />
+      <Properties Name="WebsiteProperties">
+        <Property Name="Debug.AspNetCompiler.Debug" Value="&quot;True&quot;" />
+        <Property Name="Debug.AspNetCompiler.FixedNames" Value="&quot;false&quot;" />
+        <Property Name="Debug.AspNetCompiler.ForceOverwrite" Value="&quot;true&quot;" />
+        <Property Name="Debug.AspNetCompiler.PhysicalPath" Value="&quot;..\Documentation\&quot;" />
+        <Property Name="Debug.AspNetCompiler.TargetPath" Value="&quot;PrecompiledWeb\localhost_50231\&quot;" />
+        <Property Name="Debug.AspNetCompiler.Updateable" Value="&quot;true&quot;" />
+        <Property Name="Debug.AspNetCompiler.VirtualPath" Value="&quot;/localhost_50231&quot;" />
+        <Property Name="Release.AspNetCompiler.Debug" Value="&quot;False&quot;" />
+        <Property Name="Release.AspNetCompiler.FixedNames" Value="&quot;false&quot;" />
+        <Property Name="Release.AspNetCompiler.ForceOverwrite" Value="&quot;true&quot;" />
+        <Property Name="Release.AspNetCompiler.PhysicalPath" Value="&quot;..\Documentation\&quot;" />
+        <Property Name="Release.AspNetCompiler.TargetPath" Value="&quot;PrecompiledWeb\localhost_50231\&quot;" />
+        <Property Name="Release.AspNetCompiler.Updateable" Value="&quot;true&quot;" />
+        <Property Name="Release.AspNetCompiler.VirtualPath" Value="&quot;/localhost_50231&quot;" />
+        <Property Name="TargetFrameworkMoniker" Value="&quot;.NETFramework,Version%3Dv4.8&quot;" />
+        <Property Name="VWDPort" Value="&quot;50231&quot;" />
+      </Properties>
+    </Project>
+  </Folder>
   <Project Path="../docker-compose.dcproj">
     <Build />
   </Project>

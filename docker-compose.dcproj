@@ -9,6 +9,7 @@
     <DockerServiceName>contractplatform.api</DockerServiceName>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="Contract Platform\.dockerignore" />
     <None Include="docker-compose.override.yml">
       <DependentUpon>docker-compose.yml</DependentUpon>
     </None>
