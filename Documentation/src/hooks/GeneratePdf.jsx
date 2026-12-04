@@ -5,7 +5,6 @@ import moment from "jalali-moment";
 import VazirMedium from "@assets/fonts/Vazir-Medium.ttf";
 import bracesAsteriskIcon from "@assets/images/braces-asterisk-icon.png";
 import bracets from "@assets/images/bracets.png";
-import logo from "@assets/images/arka.png";
 import formIcon from "@assets/images/orange-pages.png";
 import theme from "@sass/abstracts/_variables.scss";
 import getSchemas from "@hooks/GetSchemas";
@@ -342,7 +341,6 @@ const generateCover = ({ pdf, persianTitle }) => {
   pdf.addFont(VazirMedium, "Vazir", "normal");
   pdf.setFont("Vazir"); // set font
   pdf.setFontSize(11);
-  pdf.addImage(logo, "PNG", 170, 5, 30, 12);
 
   const date = moment().locale("fa").format("YYYY/MM/DD");
   pdf.text(date, 10, 13);
@@ -351,7 +349,7 @@ const generateCover = ({ pdf, persianTitle }) => {
   pdf.text("بسمه تعالی", 105, 30, null, null, "center");
   pdf.setFontSize(22);
 
-  pdf.text("رهیـــافت داده پـــردازی آرکـــا", 105, 80, null, null, "center");
+  pdf.text("مستندات API سامانه قراردادها", 105, 80, { align: "center" });
   pdf.setLineWidth(0.1);
   pdf.line(10, 125, 200, 125);
   pdf.setFontSize(14);
@@ -361,7 +359,6 @@ const generateCover = ({ pdf, persianTitle }) => {
   pdf.line(10, 145, 200, 145);
   pdf.setFontSize(12);
 
-  pdf.addImage(logo, "PNG", 45, 205, 120, 48);
   pdf.setTextColor(theme.blue);
 
   pdf.text(date, 105, 260, null, null, "center");

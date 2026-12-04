@@ -1,16 +1,20 @@
-import { put, call, takeEvery } from "redux-saga/effects";
+import { put, call, takeLatest } from "redux-saga/effects";
 import * as actionType from "@store/actions/actionTypes";
 import Api from "@services/apis";
 
 export default function* getDataSaga() {
-  yield takeEvery(actionType.GET_DATA, fetchData);
+  yield takeLatest(actionType.GET_DATA, fetchData);
 }
 
 function* fetchData() {
   try {
     const postResponse = yield call(Api.getData);
-    yield put({ type: actionType.GOT_DATA, payload: postResponse });
+    if (postResponse?.paths && typeof postResponse.paths === "object") {
+      yield put({ type: actionType.GOT_DATA, payload: postResponse });
+    } else {
+      yield put({ type: actionType.GET_DATA_FAILED });
+    }
   } catch (err) {
-    console.log(err);
+    yield put({ type: actionType.GET_DATA_FAILED });
   }
 }

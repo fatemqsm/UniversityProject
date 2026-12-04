@@ -1,89 +1,77 @@
-import { useCallback, startTransition, useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useRef } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 
-import { Container, Nav, Navbar, Offcanvas } from "react-bootstrap";
-import { AsyncTypeahead } from "react-bootstrap-typeahead";
+import { Typeahead } from "react-bootstrap-typeahead";
+import "react-bootstrap-typeahead/css/Typeahead.css";
 
-import icon from "@assets/images/arka.png";
 import { Loading } from "@components";
 import * as actionType from "@store/actions";
 import ChangeServiceData from "./change-service/ChangeService";
 
 // ==============================|| LAYOUT ||============================== //
 
-const Layout = ({ children, actions, data, loading }) => {
-  const [filterBy, setFilterBy] = useState();
-  const [searchResult, setSearchResult] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
+const documentationTitle = "مستندات API سامانه قراردادها";
 
-  const liveSearch = (value) => {
-    return !!data?.paths
-      ? Object.keys(data?.paths).filter((key) =>
-          key.toLowerCase().includes(value)
-        )
-      : [];
-  };
-
-  const handleSearch = useCallback(
-    (value = "") => {
-      setIsLoading(true);
-      setFilterBy(value);
-      startTransition(() => {
-        setSearchResult(liveSearch(value?.toLowerCase()));
-        setIsLoading(false);
-      });
-    },
-    [filterBy]
-  );
+const Layout = ({ children, actions, data, loading, requestStatus }) => {
+  const navigate = useNavigate();
+  const search = useRef(null);
+  const paths = useMemo(() => Object.keys(data?.paths ?? {}), [data]);
 
   useEffect(() => {
     actions.getData();
-  }, []);
+  }, [actions]);
 
   return (
-    <>
-      <Navbar key="xxl" expand="xxl" className="bg-body-tertiary mb-3">
-        <Container fluid>
-          <Navbar.Brand href="#">
-            <img className="navbar--logo" src={icon} alt="آرکا" />
-          </Navbar.Brand>
-          <Navbar.Toggle aria-controls={`offcanvasNavbar-expand-xxl`} />
-          <Navbar.Offcanvas
-            id={`offcanvasNavbar-expand-xxl`}
-            aria-labelledby={`offcanvasNavbarLabel-expand-xxl`}
-            placement="end"
-          >
-            <Offcanvas.Header closeButton>
-              <Offcanvas.Title id={`offcanvasNavbarLabel-expand-xxl`}>
-                Arka
-              </Offcanvas.Title>
-            </Offcanvas.Header>
-            <Offcanvas.Body>
-              <Nav className="justify-content-end flex-grow-1 pe-3">
-                <ChangeServiceData />
-                <Link to="/">خانه</Link>
-                <AsyncTypeahead
-                  className="justify-content-end pe-10 "
-                  id="async-example"
-                  isLoading={isLoading}
-                  labelKey="login"
-                  minLength={3}
-                  onSearch={handleSearch}
-                  options={searchResult}
-                  placeholder="جستجو"
-                  renderMenuItemChildren={(option) => (
-                    <Link to={option}>{option}</Link>
-                  )}
-                />
-              </Nav>
-            </Offcanvas.Body>
-          </Navbar.Offcanvas>
-        </Container>
-      </Navbar>
-      {!!data?.paths ? children : <></>}
-      {loading && <Loading />}
-    </>
+    <div className="docs-app" dir="rtl">
+      <header className="docs-header">
+        <nav className="docs-shell docs-nav" aria-label="ناوبری مستندات">
+          <Link className="docs-brand" to="/">
+            <span className="docs-brand-icon" aria-hidden="true"><i className="bi bi-braces" /></span>
+            {documentationTitle}
+          </Link>
+          <div className="docs-nav-actions">
+            <div className="docs-search">
+              <i className="bi bi-search" aria-hidden="true" />
+              <Typeahead
+                ref={search}
+                id="endpoint-search"
+                minLength={1}
+                options={paths}
+                placeholder="جست‌وجوی مسیر API"
+                emptyLabel="مسیر مطابقی پیدا نشد"
+                paginationText="نمایش مسیرهای بیشتر"
+                inputProps={{ "aria-label": "جست‌وجوی مسیر API", dir: "auto" }}
+                renderMenuItemChildren={(path) => <code dir="ltr">{path}</code>}
+                onChange={([path]) => {
+                  if (path) {
+                    navigate(path);
+                    search.current?.clear();
+                  }
+                }}
+              />
+            </div>
+            <ChangeServiceData />
+          </div>
+        </nav>
+      </header>
+      <main className="docs-shell docs-main">
+        {data?.paths && children}
+        {requestStatus === "error" && (
+          <section className="docs-state" role="alert">
+            <h1>مستندات دریافت نشد</h1>
+            <p>نشانی سرویس را در تنظیمات بررسی کنید یا دوباره تلاش کنید.</p>
+            <button type="button" className="btn btn-primary" onClick={actions.getData}>تلاش دوباره</button>
+          </section>
+        )}
+        {requestStatus === "loading" && (
+          <div className="docs-state" aria-live="polite">
+            <span className="spinner-border spinner-border-sm" aria-hidden="true" /> در حال دریافت مستندات
+          </div>
+        )}
+        {loading && <Loading />}
+      </main>
+    </div>
   );
 };
 
@@ -91,6 +79,7 @@ const mapStateToProps = (state) => {
   return {
     data: state.getData.data,
     loading: state.getLoading.loading,
+    requestStatus: state.getData.requestStatus,
   };
 };
 

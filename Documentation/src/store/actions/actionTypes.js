@@ -1,5 +1,6 @@
 export const GET_DATA = "GET_DATA";
 export const GOT_DATA = "GOT_DATA";
+export const GET_DATA_FAILED = "GET_DATA_FAILED";
 
 export const GET_LOADING = "GET_LOADING";
 export const GOT_LOADING = "GOT_LOADING";
