@@ -11,7 +11,7 @@ import Layout from "@layout/Layout";
 
 const App = ({ data }) => {
   return (
-    <BrowserRouter basename="/NTSWDocumentation">
+    <BrowserRouter basename="/">
       <Layout>
         <Routes data={data} />
       </Layout>
