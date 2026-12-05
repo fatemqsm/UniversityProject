@@ -11,6 +11,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ContractPlatform.Application.Features.Contracts;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
+/// <param name="ContractNumber">شمارهٔ قرارداد.</param>
+/// <param name="Status">وضعیت رکورد.</param>
+/// <param name="RequesterName">نام طرف درخواست‌کننده.</param>
+/// <param name="TargetName">نام طرف مقابل قرارداد.</param>
+/// <param name="CurrentVersion">شمارهٔ نسخهٔ فعلی قرارداد.</param>
+/// <param name="CreatedAt">زمان ایجاد رکورد.</param>
+/// <param name="EffectiveFrom">تاریخ شروع اعتبار قرارداد.</param>
+/// <param name="EffectiveTo">تاریخ پایان اعتبار قرارداد.</param>
+/// <param name="ExpirationStatus">وضعیت اعتبار زمانی قرارداد.</param>
 public sealed record ContractListItemDto(
     Guid Id,
     string ContractNumber,
@@ -23,12 +33,23 @@ public sealed record ContractListItemDto(
     string? EffectiveTo,
     string? ExpirationStatus = null)
 {
+    /// <summary>عنوان نمایشی وضعیت.</summary>
     public string StatusLabel => AuditText.Label(Status);
+    /// <summary>عنوان نمایشی وضعیت اعتبار زمانی قرارداد.</summary>
     public string? ExpirationStatusLabel => ExpirationStatus is null ? null : AuditText.Label(ExpirationStatus);
 }
 
+/// <param name="Id">شناسهٔ رکورد.</param>
+/// <param name="Body">متن محتوا.</param>
 public sealed record ContractVersionDto(Guid Id, string Body);
 
+/// <param name="Id">شناسهٔ رکورد.</param>
+/// <param name="PartyId">شناسهٔ طرف قرارداد.</param>
+/// <param name="PartyName">نام طرف قرارداد.</param>
+/// <param name="Status">وضعیت رکورد.</param>
+/// <param name="SignedAt">زمان ثبت امضا.</param>
+/// <param name="OtpExpiresAt">زمان انقضای کد یک‌بارمصرف امضا.</param>
+/// <param name="Phone">شمارهٔ تماس.</param>
 public sealed record SignatureDto(
     Guid Id,
     Guid PartyId,
@@ -38,9 +59,24 @@ public sealed record SignatureDto(
     DateTime? OtpExpiresAt,
     string? Phone)
 {
+    /// <summary>عنوان نمایشی وضعیت.</summary>
     public string StatusLabel => AuditText.Label(Status);
 }
 
+/// <param name="Id">شناسهٔ رکورد.</param>
+/// <param name="ContractNumber">شمارهٔ قرارداد.</param>
+/// <param name="ContractType">نوع قرارداد.</param>
+/// <param name="Status">وضعیت رکورد.</param>
+/// <param name="RequesterPartyId">شناسهٔ طرف درخواست‌کننده.</param>
+/// <param name="RequesterName">نام طرف درخواست‌کننده.</param>
+/// <param name="TargetPartyId">شناسهٔ طرف مقابل قرارداد.</param>
+/// <param name="TargetName">نام طرف مقابل قرارداد.</param>
+/// <param name="CurrentVersionId">شناسهٔ نسخهٔ فعلی.</param>
+/// <param name="EffectiveFrom">تاریخ شروع اعتبار قرارداد.</param>
+/// <param name="EffectiveTo">تاریخ پایان اعتبار قرارداد.</param>
+/// <param name="Versions">فهرست نسخه‌ها.</param>
+/// <param name="Signatures">فهرست اطلاعات امضاها.</param>
+/// <param name="ExpirationStatus">وضعیت اعتبار زمانی قرارداد.</param>
 public sealed record ContractDetailDto(
     Guid Id,
     string ContractNumber,
@@ -57,10 +93,21 @@ public sealed record ContractDetailDto(
     IReadOnlyList<SignatureDto> Signatures,
     string? ExpirationStatus = null)
 {
+    /// <summary>عنوان نمایشی وضعیت.</summary>
     public string StatusLabel => AuditText.Label(Status);
+    /// <summary>عنوان نمایشی وضعیت اعتبار زمانی قرارداد.</summary>
     public string? ExpirationStatusLabel => ExpirationStatus is null ? null : AuditText.Label(ExpirationStatus);
 }
 
+/// <param name="Id">شناسهٔ رکورد.</param>
+/// <param name="Action">نوع عملیات ثبت‌شده.</param>
+/// <param name="EntityType">نوع موجودیت مرتبط با عملیات.</param>
+/// <param name="UserId">شناسهٔ کاربر.</param>
+/// <param name="ContractId">شناسهٔ قرارداد.</param>
+/// <param name="VersionNumber">شمارهٔ نسخه.</param>
+/// <param name="PreviousStatus">وضعیت پیش از عملیات.</param>
+/// <param name="NewStatus">وضعیت پس از عملیات.</param>
+/// <param name="CreatedAt">زمان ایجاد رکورد.</param>
 public sealed record AuditLogDto(
     Guid Id,
     string Action,
@@ -72,20 +119,35 @@ public sealed record AuditLogDto(
     string? NewStatus,
     DateTime CreatedAt);
 
+/// <param name="Id">شناسهٔ رکورد.</param>
 public sealed record GetContractByIdQuery(Guid Id) : IRequest<BaseResult<ContractDetailDto>>;
 
+/// <param name="ContractId">شناسهٔ قرارداد.</param>
+/// <param name="Body">متن محتوا.</param>
+/// <param name="ChangeSummary">خلاصهٔ تغییرات نسخه.</param>
 public sealed record CreateContractVersionCommand(Guid ContractId, string Body, string? ChangeSummary)
     : IRequest<BaseResult<ContractVersionDto>>;
 
+/// <param name="ContractId">شناسهٔ قرارداد.</param>
+/// <param name="AmountRial">مبلغ پرداخت به ریال.</param>
+/// <param name="BaleBotToken">توکن ربات بله برای صدور فاکتور.</param>
+/// <param name="BaleWalletId">شناسهٔ کیف پول بله.</param>
 public sealed record AcceptContractVersionCommand(Guid ContractId, int? AmountRial, string? BaleBotToken, string? BaleWalletId)
     : IRequest<BaseResult<ContractDetailDto>>;
 
+/// <param name="ContractId">شناسهٔ قرارداد.</param>
 public sealed record RequestSignatureOtpCommand(Guid ContractId) : IRequest<BaseResult<RequestOtpResult>>;
 
+/// <param name="Message">پیام مرتبط با نتیجهٔ عملیات.</param>
+/// <param name="DevCode">کد یک‌بارمصرف امضا برای محیط توسعه، در صورت ارائه.</param>
+/// <param name="ExpiresAt">زمان انقضا.</param>
 public sealed record RequestOtpResult(string Message, string? DevCode, DateTime ExpiresAt);
 
+/// <param name="ContractId">شناسهٔ قرارداد.</param>
+/// <param name="OtpCode">کد یک‌بارمصرف تأیید امضا.</param>
 public sealed record SignContractCommand(Guid ContractId, string OtpCode) : IRequest<BaseResult<ContractDetailDto>>;
 
+/// <param name="ContractId">شناسهٔ قرارداد.</param>
 public sealed record GetContractAuditQuery(Guid ContractId) : IRequest<BaseResult<IReadOnlyList<AuditLogDto>>>;
 
 public sealed class CreateContractVersionValidator : AbstractValidator<CreateContractVersionCommand>

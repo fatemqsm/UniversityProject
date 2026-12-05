@@ -40,6 +40,8 @@ builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo { Title = "Contract Platform API", Version = "v1" });
     options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, $"{typeof(Program).Assembly.GetName().Name}.xml"));
+    options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, $"{typeof(ContractPlatform.Application.Common.BaseResult).Assembly.GetName().Name}.xml"));
+    options.UseAllOfToExtendReferenceSchemas();
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Name = "Authorization",

@@ -5,6 +5,10 @@ using ContractPlatform.Application.Common;
 
 namespace ContractPlatform.Application.Features.PartyTypeContractRules.Commands.CreatePartyTypeContractRule;
 
+/// <param name="TenantId">شناسهٔ سازمان.</param>
+/// <param name="FromPartyTypeId">شناسهٔ نوع طرف مبدأ.</param>
+/// <param name="ToPartyTypeId">شناسهٔ نوع طرف مقصد.</param>
+/// <param name="ContractType">نوع قرارداد.</param>
 public sealed record CreatePartyTypeContractRuleCommand(Guid TenantId, int FromPartyTypeId, int ToPartyTypeId, string ContractType)
     : IRequest<BaseResult<PartyTypeContractRuleDto>>;
 

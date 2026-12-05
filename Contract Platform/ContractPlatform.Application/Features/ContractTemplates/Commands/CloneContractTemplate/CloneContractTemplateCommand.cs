@@ -6,6 +6,7 @@ using MediatR;
 
 namespace ContractPlatform.Application.Features.ContractTemplates.Commands.CloneContractTemplate;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
 public sealed record CloneContractTemplateCommand(Guid Id) : IRequest<BaseResult<ContractTemplateDetailDto>>;
 
 public sealed class CloneContractTemplateCommandHandler(

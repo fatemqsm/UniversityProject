@@ -8,6 +8,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ContractPlatform.Application.Features.ContractTemplates.Queries.GetApplicableTemplates;
 
+/// <param name="TargetPartyId">شناسهٔ طرف مقابل قرارداد.</param>
+/// <param name="RequestId">شناسهٔ درخواست قرارداد.</param>
 public sealed record GetApplicableTemplatesQuery(Guid TargetPartyId, Guid? RequestId = null)
     : IRequest<BaseResult<IReadOnlyList<ContractTemplateListItemDto>>>;
 

@@ -13,10 +13,17 @@ using System.Security.Cryptography;
 
 namespace ContractPlatform.Application.Features.Auth;
 
+/// <param name="Code">کد ورود یکپارچه برای اعتبارسنجی هویت کاربر.</param>
 public sealed record SsoLoginCommand(string Code) : IRequest<BaseResult<SsoLoginResponse>>;
 
+/// <param name="Password">رمز عبور انتخاب‌شده برای تکمیل ثبت حساب.</param>
 public sealed record SsoCompleteCommand(string Password) : IRequest<BaseResult<LoginResponse>>;
 
+/// <param name="RequiresPasswordSetup">نیاز به تعیین رمز عبور.</param>
+/// <param name="Session">اطلاعات نشست ورود کاربر.</param>
+/// <param name="DisplayName">نام نمایشی کاربر.</param>
+/// <param name="UserId">شناسهٔ کاربر.</param>
+/// <param name="IsNewUser">جدید بودن کاربر در پلتفرم.</param>
 public sealed record SsoLoginResponse(
     bool RequiresPasswordSetup,
     LoginResponse? Session,

@@ -42,11 +42,11 @@ const GetDocument = ({
     <div className="d-grid ">
       <Button
         variant="primary"
-        size="lg"
+        size="sm"
         onClick={handleGeneratePdf}
         loading={loading}
       >
-        ذخیره مستند
+        <i className="bi bi-download" aria-hidden="true" /> دریافت PDF
       </Button>
     </div>
   );

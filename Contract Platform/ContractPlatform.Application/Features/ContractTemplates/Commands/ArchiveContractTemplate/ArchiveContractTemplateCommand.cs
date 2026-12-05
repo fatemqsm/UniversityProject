@@ -5,6 +5,7 @@ using MediatR;
 
 namespace ContractPlatform.Application.Features.ContractTemplates.Commands.ArchiveContractTemplate;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
 public sealed record ArchiveContractTemplateCommand(Guid Id) : IRequest<BaseResult<ContractTemplateDetailDto>>;
 
 public sealed class ArchiveContractTemplateCommandHandler(

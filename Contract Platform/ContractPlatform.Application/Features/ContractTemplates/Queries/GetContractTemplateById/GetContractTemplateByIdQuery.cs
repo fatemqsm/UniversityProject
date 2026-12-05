@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ContractPlatform.Application.Features.ContractTemplates.Queries.GetContractTemplateById;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
 public sealed record GetContractTemplateByIdQuery(Guid Id) : IRequest<BaseResult<ContractTemplateDetailDto>>;
 
 public sealed class GetContractTemplateByIdQueryHandler(

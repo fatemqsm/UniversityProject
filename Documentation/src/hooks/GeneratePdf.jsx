@@ -94,11 +94,11 @@ const generateEnum = ({ pdf, classProperties, classRef }) => {
     null,
     "right"
   );
-  const enumData = classProperties?.enum.map((item, index) => {
+  const enumData = classProperties.enum.map((item, index) => {
     return [
       item,
-      classProperties?.["x-enum-descriptions"][index],
-      classProperties?.["x-enum-varnames"][index],
+      classProperties["x-enum-descriptions"]?.[index] ?? "—",
+      classProperties["x-enum-varnames"]?.[index] ?? "—",
     ];
   });
   pdf.autoTable({
@@ -158,7 +158,7 @@ const generateResponse = ({
     classesList.push(item[1]?.content?.["application/json"]?.schema?.$ref);
     return [
       "کلاس",
-      item[1]?.content?.["application/json"]?.schema?.$ref.split("/")[3],
+      item[1]?.content?.["application/json"]?.schema?.$ref?.split("/")[3],
       item[1]?.description,
       item[0],
     ];
@@ -239,31 +239,21 @@ const generateClassProperties = ({
       const refrences = [];
       const tableData = Object.entries(classProperties?.properties).map(
         (item) => {
-          if (
-            (!!item[1]?.$ref && !allClassesRef.includes(item[1]?.$ref)) ||
-            (!!item[1]?.items?.$ref &&
-              !allClassesRef.includes(item[1]?.items?.$ref))
-          ) {
-            refrences.push(
-              !!item[1]?.$ref ? item[1]?.$ref : item[1]?.items?.$ref
-            );
-
-            return [
-              "-",
-              "کلاس",
-              !!item[1]?.$ref
-                ? item[1]?.$ref?.split("/")[3]
-                : item[1]?.items?.$ref.split("/")[3],
-              item[0],
-            ];
-          } else {
-            return [
-              item[1]?.nullable ? "بله" : "خیر",
-              item[1]?.description,
-              item[1]?.type === "number" ? "decimal" : item[1]?.type,
-              item[0],
-            ];
+          const schema = item[1];
+          const reference =
+            schema?.$ref ?? schema?.allOf?.[0]?.$ref ?? schema?.items?.$ref;
+          if (reference && !allClassesRef.includes(reference)) {
+            refrences.push(reference);
           }
+
+          return [
+            schema?.nullable ? "بله" : "خیر",
+            schema?.description,
+            reference
+              ? reference.split("/")[3]
+              : schema?.type === "number" ? "decimal" : schema?.type,
+            item[0],
+          ];
         }
       );
       if (tableData?.length > 0) {
@@ -349,7 +339,7 @@ const generateCover = ({ pdf, persianTitle }) => {
   pdf.text("بسمه تعالی", 105, 30, null, null, "center");
   pdf.setFontSize(22);
 
-  pdf.text("مستندات API سامانه قراردادها", 105, 80, { align: "center" });
+  pdf.text("سامانه مستندسازی API", 105, 80, { align: "center" });
   pdf.setLineWidth(0.1);
   pdf.line(10, 125, 200, 125);
   pdf.setFontSize(14);
@@ -490,7 +480,11 @@ const generatePdf = ({
     if (!!mainInputClass) {
       pdf.autoTable({
         columns: ["شرح فیلد", "نام فیلد", "نوع فیلد"],
-        body: [["کلاس", "inputModel", mainInputClass?.split("/")[3]]],
+        body: [[
+          pathObject[method]?.requestBody?.description ?? "داده‌های ورودی عملیات",
+          "inputModel",
+          mainInputClass?.split("/")[3],
+        ]],
         margin: { top: 75 },
         bodyStyles: { valign: "top" },
         columnStyles: {
@@ -519,18 +513,22 @@ const generatePdf = ({
           setAllClassesRef,
         });
     }
-  } else if (!!pathObject?.post?.parameters) {
+  } else if (!!pathObject[method]?.parameters) {
     pdf.setTextColor(theme.blue);
     pdf.text(" های ورودی Query Params •", 200, 72, null, null, "right");
     const classesList = [];
     pdf.setTextColor(theme.black);
 
-    const queryParams = pathObject?.post?.parameters.map((item) => {
+    const queryParams = pathObject[method].parameters.map((item) => {
       classesList.push(item?.schema?.$ref);
-      return [item?.schema?.$ref.split("/")[3], item.name];
+      return [
+        item.description,
+        item.name,
+        item.schema?.$ref?.split("/")[3] ?? item.schema?.type,
+      ];
     });
     pdf.autoTable({
-      columns: ["کلاس", "نام"],
+      columns: ["شرح فیلد", "نام فیلد", "نوع فیلد"],
       body: queryParams,
       bodyStyles: { valign: "top" },
       margin: { top: 10 },

@@ -10,6 +10,10 @@ using MediatR;
 
 namespace ContractPlatform.Application.Features.ContractTemplates.Commands.CreateContractTemplate;
 
+/// <param name="Name">نام رکورد.</param>
+/// <param name="Description">توضیح تکمیلی رکورد.</param>
+/// <param name="PartyTypeIds">شناسه‌های انواع طرف قرارداد برای فیلتر نتایج.</param>
+/// <param name="Scope">دامنهٔ دسترسی یا کاربرد.</param>
 public sealed record CreateContractTemplateCommand(
     string Name,
     string? Description,

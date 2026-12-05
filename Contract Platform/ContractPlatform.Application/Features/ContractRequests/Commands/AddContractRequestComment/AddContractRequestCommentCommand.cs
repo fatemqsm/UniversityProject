@@ -8,6 +8,8 @@ using MediatR;
 
 namespace ContractPlatform.Application.Features.ContractRequests.Commands.AddContractRequestComment;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
+/// <param name="Body">متن محتوا.</param>
 public sealed record AddContractRequestCommentCommand(Guid Id, string Body) : IRequest<BaseResult<RequestCommentDto>>;
 
 public sealed class AddContractRequestCommentCommandValidator : AbstractValidator<AddContractRequestCommentCommand>

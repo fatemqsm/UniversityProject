@@ -8,6 +8,10 @@ using MediatR;
 
 namespace ContractPlatform.Application.Features.ContractRequests.Commands.SaveContractRequestDraft;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
+/// <param name="Values">مقادیر ثبت‌شده برای فیلدها.</param>
+/// <param name="StartDate">تاریخ آغاز قرارداد.</param>
+/// <param name="EndDate">تاریخ پایان قرارداد.</param>
 public sealed record SaveContractRequestDraftCommand(
     Guid Id,
     IReadOnlyList<RequestFieldValueInput> Values,

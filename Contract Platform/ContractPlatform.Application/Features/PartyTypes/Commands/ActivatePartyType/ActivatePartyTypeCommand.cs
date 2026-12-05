@@ -5,6 +5,8 @@ using ContractPlatform.Application.Common;
 
 namespace ContractPlatform.Application.Features.PartyTypes.Commands.ActivatePartyType;
 
+/// <param name="TenantId">شناسهٔ سازمان.</param>
+/// <param name="PartyTypeId">شناسهٔ نوع طرف قرارداد.</param>
 public sealed record ActivatePartyTypeCommand(Guid TenantId, int PartyTypeId) : IRequest<BaseResult<PartyTypeDto>>;
 
 public sealed class ActivatePartyTypeCommandValidator : AbstractValidator<ActivatePartyTypeCommand>

@@ -19,6 +19,8 @@ public sealed class BaleWebhookController(
     // Anonymous, so the shared secret is the only guard: without one configured the endpoint is closed
     // (except in Development), since a forged successful_payment would mark an invoice paid.
     /// <summary>دریافت و پردازش رویداد وب‌هوک بله</summary>
+    /// <param name="update">رویداد ارسالی از وب‌هوک بله.</param>
+    /// <param name="cancellationToken">توکن لغو عملیات.</param>
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] BaleUpdateDto update, CancellationToken cancellationToken)
     {

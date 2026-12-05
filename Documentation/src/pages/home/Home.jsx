@@ -10,7 +10,7 @@ const Home = ({ data }) => {
     <>
       <section className="docs-hero" aria-labelledby="docs-title">
         <div>
-          <h1 id="docs-title">مستندات API سامانه قراردادها</h1>
+          <h1 id="docs-title">سامانه مستندسازی API</h1>
           <p>مسیرهای API را مرور کنید، جزئیات درخواست و پاسخ را ببینید و مستندات را به صورت PDF دریافت کنید.</p>
         </div>
         <dl className="docs-stats">

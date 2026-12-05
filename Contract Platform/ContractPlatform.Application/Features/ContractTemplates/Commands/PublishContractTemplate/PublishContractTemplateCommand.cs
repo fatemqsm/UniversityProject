@@ -6,6 +6,7 @@ using MediatR;
 
 namespace ContractPlatform.Application.Features.ContractTemplates.Commands.PublishContractTemplate;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
 public sealed record PublishContractTemplateCommand(Guid Id) : IRequest<BaseResult<ContractTemplateDetailDto>>;
 
 public sealed class PublishContractTemplateCommandHandler(

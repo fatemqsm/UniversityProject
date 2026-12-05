@@ -13,6 +13,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ContractPlatform.Application.Features.Parties;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
+/// <param name="Name">نام رکورد.</param>
+/// <param name="PartyType">اطلاعات نوع طرف قرارداد.</param>
+/// <param name="NationalId">شناسه یا کد ملی طرف قرارداد.</param>
+/// <param name="Email">نشانی ایمیل.</param>
+/// <param name="Phone">شمارهٔ تماس.</param>
+/// <param name="IsActive">وضعیت فعال بودن رکورد.</param>
+/// <param name="HasBaleWallet">وضعیت ثبت کیف پول بله.</param>
 public sealed record PartyDto(
     Guid Id,
     string Name,

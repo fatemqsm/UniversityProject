@@ -8,6 +8,12 @@ using ContractPlatform.Application.Common;
 
 namespace ContractPlatform.Application.Features.Dashboard;
 
+/// <param name="MyOpenRequests">درخواست‌های باز کاربر.</param>
+/// <param name="PoolRequests">درخواست‌های موجود در صف مشترک.</param>
+/// <param name="NegotiationContracts">قراردادهای در حال مذاکره.</param>
+/// <param name="PendingSignatureContracts">قراردادهای در انتظار امضا.</param>
+/// <param name="ActiveContracts">قراردادهای فعال.</param>
+/// <param name="ExpiringSoonContracts">قراردادهای نزدیک به انقضا.</param>
 public sealed record DashboardDto(
     int MyOpenRequests,
     int PoolRequests,

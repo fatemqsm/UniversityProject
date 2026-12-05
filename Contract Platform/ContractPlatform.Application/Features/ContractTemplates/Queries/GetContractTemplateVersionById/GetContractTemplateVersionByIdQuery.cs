@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ContractPlatform.Application.Features.ContractTemplates.Queries.GetContractTemplateVersionById;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
 public sealed record GetContractTemplateVersionByIdQuery(Guid Id) : IRequest<BaseResult<TemplateVersionDto>>;
 
 public sealed class GetContractTemplateVersionByIdQueryHandler(

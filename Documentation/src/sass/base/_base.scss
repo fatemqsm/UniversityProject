@@ -1,7 +1,3 @@
-.navbar-nav {
-  align-items: center;
-  gap: 15px;
-}
 .swagger-ui .info .title {
   display: none !important;
 }
@@ -10,19 +6,4 @@
 }
 section.models {
   display: none !important;
-}
-
-.accordion__header {
-  @include flex-row-direction;
-  width: 100%;
-  padding-right: 6px;
-}
-.navbar-expand-xxl .offcanvas .offcanvas-body {
-  align-items: center;
-}
-
-@media screen and (max-width: 1400px) {
-  .navbar-nav {
-    align-items: end;
-  }
 }

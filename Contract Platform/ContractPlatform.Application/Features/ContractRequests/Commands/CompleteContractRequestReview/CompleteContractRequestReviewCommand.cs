@@ -6,6 +6,11 @@ using ContractPlatform.Application.Common;
 
 namespace ContractPlatform.Application.Features.ContractRequests.Commands.CompleteContractRequestReview;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
+/// <param name="TemplateId">شناسهٔ قالب قرارداد.</param>
+/// <param name="ContractStatus">وضعیت قرارداد.</param>
+/// <param name="ContentHtml">محتوای قرارداد در قالب HTML.</param>
+/// <param name="Comment">متن نظر همراه عملیات.</param>
 public sealed record CompleteContractRequestReviewCommand(
     Guid Id,
     Guid TemplateId,

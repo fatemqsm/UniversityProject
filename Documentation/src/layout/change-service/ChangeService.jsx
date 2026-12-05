@@ -14,11 +14,10 @@ const ChangeServiceData = () => {
     setIsModalOpen(true);
   };
 
-  console.log(isModalOpen);
   return (
     <>
-      <Button variant="primary" size="sm" onClick={handleShowModal}>
-        تغییر سرویس
+      <Button variant="outline-primary" size="sm" onClick={handleShowModal}>
+        <i className="bi bi-sliders" aria-hidden="true" /> تغییر سرویس
       </Button>
       {isModalOpen && (
         <GetNewData isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />

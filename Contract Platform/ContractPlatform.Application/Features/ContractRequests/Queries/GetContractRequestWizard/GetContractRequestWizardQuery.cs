@@ -5,6 +5,7 @@ using MediatR;
 
 namespace ContractPlatform.Application.Features.ContractRequests.Queries.GetContractRequestWizard;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
 public sealed record GetContractRequestWizardQuery(Guid Id) : IRequest<BaseResult<ContractRequestWizardDto>>;
 
 public sealed class GetContractRequestWizardQueryHandler(

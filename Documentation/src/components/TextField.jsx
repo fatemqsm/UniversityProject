@@ -15,9 +15,9 @@ const TextFieldComponent = ({
   return (
     <TextField
       label={label}
-      id="outlined-size-small"
-      value={defaultValue}
-      defaultValue={defaultValue}
+      id={name}
+      name={name}
+      value={defaultValue ?? ""}
       size="small"
       helperText={helperText}
       onChange={handleChangeData}

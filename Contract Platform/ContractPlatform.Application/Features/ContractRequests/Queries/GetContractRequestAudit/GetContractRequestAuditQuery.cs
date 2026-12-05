@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ContractPlatform.Application.Features.ContractRequests.Queries.GetContractRequestAudit;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
 public sealed record GetContractRequestAuditQuery(Guid Id) : IRequest<BaseResult<IReadOnlyList<AuditLogDto>>>;
 
 public sealed class GetContractRequestAuditQueryHandler(IAppDbContext db, ICurrentUser user)

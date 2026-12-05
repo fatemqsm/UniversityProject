@@ -11,6 +11,22 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ContractPlatform.Application.Features.ContractRequests;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
+/// <param name="RequesterPartyId">شناسهٔ طرف درخواست‌کننده.</param>
+/// <param name="RequesterName">نام طرف درخواست‌کننده.</param>
+/// <param name="TargetPartyId">شناسهٔ طرف مقابل قرارداد.</param>
+/// <param name="TargetName">نام طرف مقابل قرارداد.</param>
+/// <param name="ContractType">نوع قرارداد.</param>
+/// <param name="Status">وضعیت رکورد.</param>
+/// <param name="RejectionReason">دلیل رد درخواست.</param>
+/// <param name="ResultingContractId">شناسهٔ قرارداد ایجادشده از درخواست.</param>
+/// <param name="CreatedAt">زمان ایجاد رکورد.</param>
+/// <param name="TemplateId">شناسهٔ قالب قرارداد.</param>
+/// <param name="TemplateVersionId">شناسهٔ نسخهٔ قالب قرارداد.</param>
+/// <param name="RequiresPayment">نیاز قرارداد به پرداخت.</param>
+/// <param name="RequesterManagesContract">مسئولیت مدیریت قرارداد توسط طرف درخواست‌کننده.</param>
+/// <param name="PaymentResponsibility">طرف مسئول پرداخت مبلغ قرارداد.</param>
+/// <param name="Capabilities">عملیات مجاز برای کاربر در وضعیت فعلی.</param>
 public sealed record ContractRequestDto(
     Guid Id,
     Guid RequesterPartyId,
@@ -29,21 +45,34 @@ public sealed record ContractRequestDto(
     PaymentResponsibility PaymentResponsibility = PaymentResponsibility.Requester,
     ContractRequestCapabilitiesDto? Capabilities = null)
 {
+    /// <summary>عنوان نمایشی وضعیت.</summary>
     public string StatusLabel => AuditText.Label(Status);
 }
 
+/// <param name="TargetPartyId">شناسهٔ طرف مقابل قرارداد.</param>
+/// <param name="Note">یادداشت تکمیلی.</param>
+/// <param name="RequesterManagesContract">مسئولیت مدیریت قرارداد توسط طرف درخواست‌کننده.</param>
 public sealed record CreateContractRequestCommand(
     Guid TargetPartyId,
     string? Note,
     bool RequesterManagesContract = false
    ) : IRequest<BaseResult<ContractRequestDto>>;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
 public sealed record GetContractRequestByIdQuery(Guid Id) : IRequest<BaseResult<ContractRequestDto>>;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
+/// <param name="TemplateId">شناسهٔ قالب قرارداد.</param>
+/// <param name="Comment">متن نظر همراه عملیات.</param>
 public sealed record ApproveContractRequestCommand(Guid Id, Guid TemplateId, string? Comment) : IRequest<BaseResult<ApproveContractRequestResult>>;
 
+/// <param name="RequestId">شناسهٔ درخواست قرارداد.</param>
+/// <param name="ContractId">شناسهٔ قرارداد.</param>
+/// <param name="ContractNumber">شمارهٔ قرارداد.</param>
 public sealed record ApproveContractRequestResult(Guid RequestId, Guid ContractId, string ContractNumber);
 
+/// <param name="Id">شناسهٔ رکورد.</param>
+/// <param name="Reason">دلیل انجام عملیات.</param>
 public sealed record RejectContractRequestCommand(Guid Id, string Reason) : IRequest<BaseResult<ContractRequestDto>>;
 
 public sealed class CreateContractRequestValidator : AbstractValidator<CreateContractRequestCommand>

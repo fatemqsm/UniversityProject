@@ -5,6 +5,7 @@ using ContractPlatform.Application.Common;
 
 namespace ContractPlatform.Application.Features.Users.Commands.DeactivateUser;
 
+/// <param name="UserId">شناسهٔ کاربر.</param>
 public sealed record DeactivateUserCommand(Guid UserId) : IRequest<BaseResult<AdminUserDto>>;
 
 public sealed class DeactivateUserCommandValidator : AbstractValidator<DeactivateUserCommand>

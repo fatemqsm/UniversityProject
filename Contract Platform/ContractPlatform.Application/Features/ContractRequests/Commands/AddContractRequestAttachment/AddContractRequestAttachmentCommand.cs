@@ -6,6 +6,11 @@ using MediatR;
 
 namespace ContractPlatform.Application.Features.ContractRequests.Commands.AddContractRequestAttachment;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
+/// <param name="FileName">نام فایل.</param>
+/// <param name="ContentType">نوع رسانه‌ای فایل (MIME).</param>
+/// <param name="Content">محتوای فایل.</param>
+/// <param name="SizeBytes">اندازهٔ فایل به بایت.</param>
 public sealed record AddContractRequestAttachmentCommand(
     Guid Id,
     string FileName,

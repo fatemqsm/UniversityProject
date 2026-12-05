@@ -5,6 +5,8 @@ using ContractPlatform.Application.Common;
 
 namespace ContractPlatform.Application.Features.Tenants.Commands.CreateTenant;
 
+/// <param name="Name">نام رکورد.</param>
+/// <param name="Code">کد رکورد.</param>
 public sealed record CreateTenantCommand(string Name, string Code) : IRequest<BaseResult<TenantDto>>;
 
 public sealed class CreateTenantCommandValidator : AbstractValidator<CreateTenantCommand>

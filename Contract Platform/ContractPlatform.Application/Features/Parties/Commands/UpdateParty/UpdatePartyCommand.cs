@@ -5,6 +5,10 @@ using ContractPlatform.Application.Common;
 namespace ContractPlatform.Application.Features.Parties.Commands.UpdateParty;
 
 // The party's own fields; its users are edited through UpdateUserCommand.
+/// <param name="PartyId">شناسهٔ طرف قرارداد.</param>
+/// <param name="Name">نام رکورد.</param>
+/// <param name="Phone">شمارهٔ تماس.</param>
+/// <param name="PartyTypeId">شناسهٔ نوع طرف قرارداد.</param>
 public sealed record UpdatePartyCommand(
     Guid PartyId,
     string Name,

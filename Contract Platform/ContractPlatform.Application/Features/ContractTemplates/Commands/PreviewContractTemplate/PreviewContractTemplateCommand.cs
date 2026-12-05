@@ -8,6 +8,7 @@ using MediatR;
 namespace ContractPlatform.Application.Features.ContractTemplates.Commands.PreviewContractTemplate;
 
 // Read-only: renders the template with sample values.
+/// <param name="Id">شناسهٔ رکورد.</param>
 public sealed record PreviewContractTemplateCommand(Guid Id) : IRequest<BaseResult<TemplatePreviewDto>>;
 
 public sealed class PreviewContractTemplateCommandHandler(

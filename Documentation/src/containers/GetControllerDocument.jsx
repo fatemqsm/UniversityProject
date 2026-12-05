@@ -7,6 +7,7 @@ import jsPDF from "jspdf";
 import { generateIndex, generateCover, generatePdf } from "@hooks/GeneratePdf";
 import * as actionType from "@store/actions";
 import { Button } from "@components";
+import { getEndpointMethods } from "@services/httpMethods";
 
 const GetMethodDocument = ({ data, openApiData, controller, controllers }) => {
   const [allClassesRef, setAllClassesRef] = useState([]);
@@ -18,12 +19,15 @@ const GetMethodDocument = ({ data, openApiData, controller, controllers }) => {
     const setIndexList = (data) => {
       indexList = [...indexList, data];
     };
-    Object.entries(controllers[controller]).map((service) => {
-      const pathObject = service[1];
-      const pathname = service[0];
+    for (const [pathname, pathObject] of Object.entries(
+      controllers[controller],
+    )) {
+      const [method] = getEndpointMethods(pathObject);
+      if (!pathObject[method]?.responses) continue;
+
       const mainInputClass =
-        pathObject?.post?.requestBody?.content["application/json"]?.schema.$ref;
-      const method = !!service[1]?.post ? "post" : "get";
+        pathObject[method].requestBody?.content?.["application/json"]?.schema
+          ?.$ref;
       generatePdf({
         pdf,
         data,
@@ -38,14 +42,15 @@ const GetMethodDocument = ({ data, openApiData, controller, controllers }) => {
         setIndexList,
         indexList,
       });
-    });
+    }
     generateIndex({ pdf, indexList });
     pdf.save(`${openApiData?.englishTitle}_${controller}.pdf`);
   };
 
   return (
-    <Button variant="primary" size="sm" onClick={handleGeneratePdf}>
-      ذخیره مستند
+    <Button variant="outline-primary" size="sm" onClick={handleGeneratePdf}>
+      <i className="bi bi-download" aria-hidden="true" />
+      دریافت مستند
     </Button>
   );
 };

@@ -5,6 +5,17 @@ using MediatR;
 
 namespace ContractPlatform.Application.Features.Users.Commands.CreateUser;
 
+/// <param name="TenantId">شناسهٔ سازمان.</param>
+/// <param name="DisplayName">نام نمایشی کاربر.</param>
+/// <param name="Username">نام کاربری ورود.</param>
+/// <param name="Email">نشانی ایمیل.</param>
+/// <param name="Password">رمز عبور کاربر.</param>
+/// <param name="Permissions">فهرست کدهای مجوز کاربر.</param>
+/// <param name="NationalId">شناسه یا کد ملی طرف قرارداد.</param>
+/// <param name="Phone">شمارهٔ تماس.</param>
+/// <param name="PartyId">شناسهٔ طرف قرارداد.</param>
+/// <param name="PartyName">نام طرف قرارداد.</param>
+/// <param name="PartyTypeId">شناسهٔ نوع طرف قرارداد.</param>
 public sealed record CreateUserCommand(
     Guid TenantId,
     string DisplayName,

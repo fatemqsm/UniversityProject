@@ -6,10 +6,21 @@ using MediatR;
 
 namespace ContractPlatform.Application.Features.Auth;
 
+/// <param name="Username">نام کاربری ورود.</param>
+/// <param name="Password">رمز عبور برای ورود به حساب.</param>
 public sealed record LoginCommand(string Username, string Password) : IRequest<BaseResult<LoginResponse>>;
 
 // Identity only; the app loads permissions and its menu from GET auth/me/permissions.
 // PartyTypeName is the user's display label (null for a platform user).
+/// <param name="AccessToken">توکن دسترسی برای احراز هویت درخواست‌های API.</param>
+/// <param name="UserId">شناسهٔ کاربر.</param>
+/// <param name="TenantId">شناسهٔ سازمان.</param>
+/// <param name="PartyId">شناسهٔ طرف قرارداد.</param>
+/// <param name="DisplayName">نام نمایشی کاربر.</param>
+/// <param name="Email">نشانی ایمیل.</param>
+/// <param name="PartyIds">فهرست شناسه‌های طرف‌های قرارداد.</param>
+/// <param name="IsPlatformUser">عضویت کاربر در سطح پلتفرم.</param>
+/// <param name="PartyTypeName">نام نوع طرف قرارداد.</param>
 public sealed record LoginResponse(
     string AccessToken,
     Guid UserId,

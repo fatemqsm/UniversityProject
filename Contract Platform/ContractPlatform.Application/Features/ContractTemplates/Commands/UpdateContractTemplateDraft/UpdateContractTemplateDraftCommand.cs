@@ -8,6 +8,13 @@ using MediatR;
 
 namespace ContractPlatform.Application.Features.ContractTemplates.Commands.UpdateContractTemplateDraft;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
+/// <param name="Name">نام رکورد.</param>
+/// <param name="Description">توضیح تکمیلی رکورد.</param>
+/// <param name="PartyTypeIds">شناسه‌های انواع طرف قرارداد برای فیلتر نتایج.</param>
+/// <param name="ContentHtml">محتوای قرارداد در قالب HTML.</param>
+/// <param name="Steps">فهرست مراحل فرم.</param>
+/// <param name="Fields">فهرست تعریف فیلدها.</param>
 public sealed record UpdateContractTemplateDraftCommand(
     Guid Id,
     string Name,

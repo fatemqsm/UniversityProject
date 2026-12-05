@@ -5,18 +5,20 @@ import { connect } from "react-redux";
 import { Typeahead } from "react-bootstrap-typeahead";
 import "react-bootstrap-typeahead/css/Typeahead.css";
 
-import { Loading } from "@components";
 import * as actionType from "@store/actions";
 import ChangeServiceData from "./change-service/ChangeService";
 
 // ==============================|| LAYOUT ||============================== //
 
-const documentationTitle = "مستندات API سامانه قراردادها";
+const documentationTitle = "سامانه مستندسازی API";
 
-const Layout = ({ children, actions, data, loading, requestStatus }) => {
+const Layout = ({ children, actions, data, requestStatus }) => {
   const navigate = useNavigate();
   const search = useRef(null);
-  const paths = useMemo(() => Object.keys(data?.paths ?? {}), [data]);
+  const paths = useMemo(
+    () => Object.keys(requestStatus === "success" ? data.paths : {}),
+    [data, requestStatus],
+  );
 
   useEffect(() => {
     actions.getData();
@@ -27,7 +29,9 @@ const Layout = ({ children, actions, data, loading, requestStatus }) => {
       <header className="docs-header">
         <nav className="docs-shell docs-nav" aria-label="ناوبری مستندات">
           <Link className="docs-brand" to="/">
-            <span className="docs-brand-icon" aria-hidden="true"><i className="bi bi-braces" /></span>
+            <span className="docs-brand-icon" aria-hidden="true">
+              <i className="bi bi-braces" />
+            </span>
             {documentationTitle}
           </Link>
           <div className="docs-nav-actions">
@@ -56,20 +60,29 @@ const Layout = ({ children, actions, data, loading, requestStatus }) => {
         </nav>
       </header>
       <main className="docs-shell docs-main">
-        {data?.paths && children}
+        {requestStatus === "success" && children}
         {requestStatus === "error" && (
           <section className="docs-state" role="alert">
             <h1>مستندات دریافت نشد</h1>
             <p>نشانی سرویس را در تنظیمات بررسی کنید یا دوباره تلاش کنید.</p>
-            <button type="button" className="btn btn-primary" onClick={actions.getData}>تلاش دوباره</button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={actions.getData}
+            >
+              تلاش دوباره
+            </button>
           </section>
         )}
         {requestStatus === "loading" && (
           <div className="docs-state" aria-live="polite">
-            <span className="spinner-border spinner-border-sm" aria-hidden="true" /> در حال دریافت مستندات
+            <span
+              className="spinner-border spinner-border-sm"
+              aria-hidden="true"
+            />{" "}
+            در حال دریافت مستندات
           </div>
         )}
-        {loading && <Loading />}
       </main>
     </div>
   );
@@ -78,7 +91,6 @@ const Layout = ({ children, actions, data, loading, requestStatus }) => {
 const mapStateToProps = (state) => {
   return {
     data: state.getData.data,
-    loading: state.getLoading.loading,
     requestStatus: state.getData.requestStatus,
   };
 };

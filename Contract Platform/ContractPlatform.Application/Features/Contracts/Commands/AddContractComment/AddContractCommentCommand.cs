@@ -5,6 +5,8 @@ using ContractPlatform.Application.Common;
 
 namespace ContractPlatform.Application.Features.Contracts.Commands.AddContractComment;
 
+/// <param name="ContractId">شناسهٔ قرارداد.</param>
+/// <param name="Body">متن محتوا.</param>
 public sealed record AddContractCommentCommand(Guid ContractId, string Body) : IRequest<BaseResult<RequestCommentDto>>;
 
 public sealed class AddContractCommentCommandValidator : AbstractValidator<AddContractCommentCommand>

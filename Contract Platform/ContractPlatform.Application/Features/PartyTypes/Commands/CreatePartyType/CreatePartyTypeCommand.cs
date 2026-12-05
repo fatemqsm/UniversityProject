@@ -5,6 +5,11 @@ using ContractPlatform.Application.Common;
 
 namespace ContractPlatform.Application.Features.PartyTypes.Commands.CreatePartyType;
 
+/// <param name="TenantId">شناسهٔ سازمان.</param>
+/// <param name="Code">کد رکورد.</param>
+/// <param name="Name">نام رکورد.</param>
+/// <param name="Description">توضیح تکمیلی رکورد.</param>
+/// <param name="DisplayOrder">ترتیب نمایش.</param>
 public sealed record CreatePartyTypeCommand(
     Guid TenantId,
     string Code,

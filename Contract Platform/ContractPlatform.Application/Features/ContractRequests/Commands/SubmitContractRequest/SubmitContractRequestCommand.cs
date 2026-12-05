@@ -6,6 +6,8 @@ using MediatR;
 
 namespace ContractPlatform.Application.Features.ContractRequests.Commands.SubmitContractRequest;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
+/// <param name="Comment">متن نظر همراه عملیات.</param>
 public sealed record SubmitContractRequestCommand(Guid Id, string? Comment) : IRequest<BaseResult<ContractRequestWizardDto>>;
 
 public sealed class SubmitContractRequestCommandHandler(

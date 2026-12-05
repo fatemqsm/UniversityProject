@@ -8,9 +8,17 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ContractPlatform.Application.Features.ContractRequests.Queries.GetContractRequestNegotiation;
 
+/// <param name="Id">شناسهٔ رکورد.</param>
 public sealed record GetContractRequestNegotiationQuery(Guid Id)
     : IRequest<BaseResult<ContractRequestNegotiationDto>>;
 
+/// <param name="RequestId">شناسهٔ درخواست قرارداد.</param>
+/// <param name="Status">وضعیت رکورد.</param>
+/// <param name="ResultingContractId">شناسهٔ قرارداد ایجادشده از درخواست.</param>
+/// <param name="Amendment">اطلاعات اصلاحیهٔ درخواست.</param>
+/// <param name="Comments">فهرست نظرهای ثبت‌شده.</param>
+/// <param name="Attachments">فهرست فایل‌های پیوست.</param>
+/// <param name="Audit">سوابق عملیات.</param>
 public sealed record ContractRequestNegotiationDto(
     Guid RequestId,
     string Status,

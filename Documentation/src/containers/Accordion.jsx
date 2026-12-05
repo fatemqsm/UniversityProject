@@ -1,8 +1,7 @@
 import { Accordion } from "react-bootstrap";
 import { Card } from "@components";
 import { GetControllerDocument } from "@containers";
-
-const httpMethods = ["get", "post", "put", "patch", "delete", "head", "options", "trace"];
+import { getEndpointMethods } from "@services/httpMethods";
 
 const AccordionComponent = ({ controllers, controllersList }) => (
   <Accordion className="docs-directory" defaultActiveKey={controllersList[0]}>
@@ -24,7 +23,7 @@ const AccordionComponent = ({ controllers, controllersList }) => (
               <Card
                 key={path}
                 link={path}
-                methods={httpMethods.filter((method) => operations[method])}
+                methods={getEndpointMethods(operations)}
               />
             ))}
           </Accordion.Body>

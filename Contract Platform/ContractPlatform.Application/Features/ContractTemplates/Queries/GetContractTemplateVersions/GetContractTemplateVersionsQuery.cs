@@ -5,6 +5,7 @@ using MediatR;
 
 namespace ContractPlatform.Application.Features.ContractTemplates.Queries.GetContractTemplateVersions;
 
+/// <param name="TemplateId">شناسهٔ قالب قرارداد.</param>
 public sealed record GetContractTemplateVersionsQuery(Guid TemplateId) : IRequest<BaseResult<IReadOnlyList<TemplateVersionListItemDto>>>;
 
 public sealed class GetContractTemplateVersionsQueryHandler(

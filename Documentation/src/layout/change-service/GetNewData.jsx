@@ -39,23 +39,32 @@ const ChangeServiceData = ({
   }, []);
 
   return (
-    <Modal show={isModalOpen} onHide={handleClose}>
-      <Modal.Header closeButton>
-        <Modal.Title>تغییر سرویس</Modal.Title>
+    <Modal
+      show={isModalOpen}
+      onHide={handleClose}
+      centered
+      dir="rtl"
+      className="docs-service-modal"
+      aria-labelledby="change-service-title"
+    >
+      <Modal.Header closeButton closeLabel="بستن">
+        <Modal.Title id="change-service-title">تغییر سرویس</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Box
           component="form"
           sx={{
-            "& .MuiTextField-root": { m: 1, width: "100%" },
+            display: "grid",
+            gap: 2,
+            "& .MuiTextField-root": { width: "100%" },
           }}
           noValidate
           autoComplete="off"
         >
           <TextField
-            label="endpoint"
+            label="نشانی سرویس"
             defaultValue={newData?.endpoint}
-            helperText="endpoint سرویس ها (مانند: http://172.16.229.32/)"
+            helperText="نشانی پایهٔ سرویس، مانند https://example.com/"
             onChange={handleChangeData}
             name="endpoint"
           />

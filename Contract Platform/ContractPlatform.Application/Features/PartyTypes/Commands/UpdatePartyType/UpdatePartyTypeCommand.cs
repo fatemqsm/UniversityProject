@@ -5,6 +5,11 @@ using ContractPlatform.Application.Common;
 
 namespace ContractPlatform.Application.Features.PartyTypes.Commands.UpdatePartyType;
 
+/// <param name="TenantId">شناسهٔ سازمان.</param>
+/// <param name="PartyTypeId">شناسهٔ نوع طرف قرارداد.</param>
+/// <param name="Name">نام رکورد.</param>
+/// <param name="Description">توضیح تکمیلی رکورد.</param>
+/// <param name="DisplayOrder">ترتیب نمایش.</param>
 public sealed record UpdatePartyTypeCommand(
     Guid TenantId,
     int PartyTypeId,
