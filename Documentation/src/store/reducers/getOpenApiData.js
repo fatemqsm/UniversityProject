@@ -4,9 +4,9 @@ const openApiData = Cookies.get("Open-Api-Data");
 const obj = !!openApiData ? JSON.parse(openApiData) : {};
 
 const initialState = {
-  endpoint: obj.endpoint || "http://172.16.229.32/",
-  persianTitle: obj.persianTitle || "سامانه جامع تجارت پروژه گمرک",
-  englishTitle: obj.englishTitle || "NTSW_Customs",
+  endpoint: obj.endpoint || process.env.REACT_APP_API_ENDPOINT || "",
+  persianTitle: obj.persianTitle ?? "",
+  englishTitle: obj.englishTitle ?? "",
   controlerIndex: obj.controlerIndex || 2,
 };
 

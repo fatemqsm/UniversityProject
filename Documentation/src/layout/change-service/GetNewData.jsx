@@ -1,8 +1,5 @@
-import * as React from "react";
 import { useEffect } from "react";
 import { connect } from "react-redux";
-import "jspdf-autotable";
-import Box from "@mui/material/Box";
 import { Modal } from "react-bootstrap";
 
 // project imports
@@ -36,12 +33,13 @@ const ChangeServiceData = ({
       persianTitle: openApiData?.persianTitle,
       englishTitle: openApiData?.englishTitle,
     });
-  }, []);
+  }, [openApiData, setNewData]);
 
   return (
     <Modal
       show={isModalOpen}
       onHide={handleClose}
+      animation={false}
       centered
       dir="rtl"
       className="docs-service-modal"
@@ -51,16 +49,10 @@ const ChangeServiceData = ({
         <Modal.Title id="change-service-title">تغییر سرویس</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <Box
-          component="form"
-          sx={{
-            display: "grid",
-            gap: 2,
-            "& .MuiTextField-root": { width: "100%" },
-          }}
-          noValidate
-          autoComplete="off"
-        >
+        <form className="docs-service-form" id="service-settings" onSubmit={(event) => {
+          event.preventDefault();
+          handleSave();
+        }}>
           <TextField
             label="نشانی سرویس"
             defaultValue={newData?.endpoint}
@@ -71,26 +63,26 @@ const ChangeServiceData = ({
           <TextField
             label="عنوان فارسی"
             defaultValue={newData?.persianTitle}
-            helperText=" (مانند: سامانه جامع تجارت پروژه گمرک)"
+            helperText="عنوان سرویس در راهنمای فارسی"
             onChange={handleChangeData}
             name="persianTitle"
           />
           <TextField
             label="عنوان انگلیسی"
             defaultValue={newData?.englishTitle}
-            helperText="(مانند: NTSW_Customs)"
+            helperText="عنوان سرویس برای نام فایل PDF"
             onChange={handleChangeData}
             name="englishTitle"
           />
-        </Box>
+        </form>
       </Modal.Body>
       <Modal.Footer>
         <Button size="sm" variant="secondary" onClick={handleClose}>
           بستن
         </Button>
-        <Button size="sm" variant="primary" onClick={handleSave}>
+        <button className="btn btn-primary" type="submit" form="service-settings">
           ذخیره تغییرات
-        </Button>
+        </button>
       </Modal.Footer>
     </Modal>
   );

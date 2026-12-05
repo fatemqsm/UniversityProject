@@ -23,7 +23,7 @@ services:
       context: ./Documentation
       dockerfile: ../Dockerfile.documentation
     ports:
-      - "${DOCUMENTATION_PORT:-3001}:80"
+      - "${DOCUMENTATION_PORT:-3000}:80"
 
 volumes:
   contractplatform_mssql_data:

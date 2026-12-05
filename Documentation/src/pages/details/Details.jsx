@@ -1,13 +1,14 @@
 import { Link, useLocation } from "react-router-dom";
 import { connect } from "react-redux";
 import getAllDataForDetailsPage from "@hooks/GetAllDataForDetailsPage";
-import "jspdf-autotable";
+import { useProject } from "@/project";
 import GetDocument from "@containers/GetMethodDocument";
 import SwaggerUI from "swagger-ui-react";
 import "swagger-ui-react/swagger-ui.css";
 import { getEndpointMethods } from "@services/httpMethods";
 
 const Details = ({ data }) => {
+  const project = useProject();
   const { pathname } = useLocation();
 
   const pathObject = getAllDataForDetailsPage({ data, pathname });
@@ -39,8 +40,8 @@ const Details = ({ data }) => {
           spec={{
             openapi: "3.0.1",
             info: {
-              title: "JWTToken_Auth_API",
-              version: "v1",
+              title: data.info?.title || project.name,
+              version: data.info?.version || "",
             },
             paths: { [pathname]: { ...pathObject } },
             components: {

@@ -1,0 +1,12 @@
+{
+  "name": "سامانه مستندسازی API",
+  "title": "طراحی و پیاده‌سازی سامانه مستندسازی API بر پایه استاندارد OpenAPI",
+  "englishTitle": "Design and Implementation of an API Documentation Generator Based on the OpenAPI Standard",
+  "description": "تولید مستندات فارسی API از مشخصات OpenAPI برای کاهش بازنویسی دستی و ساده‌تر کردن ارائه مستندات هر انتشار.",
+  "institution": {
+    "name": "دانشگاه پیام نور"
+  },
+  "document": {
+    "title": "راهنمای API"
+  }
+}

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { connect } from "react-redux";
 
 import { Typeahead } from "react-bootstrap-typeahead";
@@ -8,9 +8,7 @@ import "react-bootstrap-typeahead/css/Typeahead.css";
 import * as actionType from "@store/actions";
 import ChangeServiceData from "./change-service/ChangeService";
 
-// ==============================|| LAYOUT ||============================== //
-
-const documentationTitle = "سامانه مستندسازی API";
+import ProjectBrand from "@components/ProjectBrand";
 
 const Layout = ({ children, actions, data, requestStatus }) => {
   const navigate = useNavigate();
@@ -26,14 +24,10 @@ const Layout = ({ children, actions, data, requestStatus }) => {
 
   return (
     <div className="docs-app" dir="rtl">
+      <a className="docs-skip" href="#main-content">رفتن به محتوای اصلی</a>
       <header className="docs-header">
         <nav className="docs-shell docs-nav" aria-label="ناوبری مستندات">
-          <Link className="docs-brand" to="/">
-            <span className="docs-brand-icon" aria-hidden="true">
-              <i className="bi bi-braces" />
-            </span>
-            {documentationTitle}
-          </Link>
+          <ProjectBrand />
           <div className="docs-nav-actions">
             <div className="docs-search">
               <i className="bi bi-search" aria-hidden="true" />
@@ -59,7 +53,7 @@ const Layout = ({ children, actions, data, requestStatus }) => {
           </div>
         </nav>
       </header>
-      <main className="docs-shell docs-main">
+      <main id="main-content" tabIndex={-1} className="docs-shell docs-main">
         {requestStatus === "success" && children}
         {requestStatus === "error" && (
           <section className="docs-state" role="alert">

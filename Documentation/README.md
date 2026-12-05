@@ -68,3 +68,23 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Project identity and PDF metadata
+
+The application reads `project.json` from its public web root on startup. Edit
+`public/project.json` for development or replace the deployed copy and reload
+the page to change projects without recompiling. A missing file falls back to
+the generic API documentation identity.
+
+- `name` is the short navigation label. `title`, `englishTitle`, and
+  `description` hold the project titles and description.
+- `institution.name` and optional `institution.logo` identify the institution.
+  Use an approved image URL, preferably a same-origin path such as
+  `/branding/logo.png`. Cross-origin images need CORS permission for PDF export.
+- `document.title`, `subtitle`, `organization`, `version`, `date`, and
+  `classification` control the cover. Dates and versions are display strings.
+  Omitted fields leave no placeholder rows. The cover also shows the exported
+  endpoint or group and the service label when present.
+
+Service settings and OpenAPI data still control the API connection and technical
+content. The project identity applies to both endpoint and group downloads.

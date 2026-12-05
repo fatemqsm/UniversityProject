@@ -1,0 +1,17 @@
+$ink: #172e47;
+$muted: #526579;
+$line: #d7e1eb;
+$accent: #24577c;
+$accent-strong: #193e59;
+$tint: #eaf2f8;
+$canvas: #f3f6fa;
+$surface: #ffffff;
+
+:export {
+  ink: $ink;
+  muted: $muted;
+  line: $line;
+  accent: $accent;
+  tint: $tint;
+  surface: $surface;
+}

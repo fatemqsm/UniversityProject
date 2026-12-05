@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "مستندات API",
+  "name": "مستندات API",
   "icons": [
     {
       "src": "favicon.ico",
@@ -10,6 +10,8 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#172e47",
+  "background_color": "#f3f6fa",
+  "lang": "fa",
+  "dir": "rtl"
 }

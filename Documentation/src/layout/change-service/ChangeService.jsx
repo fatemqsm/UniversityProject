@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "jspdf-autotable";
 
 // project imports
 import { Button } from "@components";

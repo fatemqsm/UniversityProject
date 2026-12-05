@@ -1,77 +1,31 @@
-import { useState } from "react";
 import { connect } from "react-redux";
-import "jspdf-autotable";
-import jsPDF from "jspdf";
-
-// project imports
-import { generateIndex, generateCover, generatePdf } from "@hooks/GeneratePdf";
-import * as actionType from "@store/actions";
-import { Button } from "@components";
+import { generatePdf } from "@hooks/GeneratePdf";
+import { printIndex } from "@hooks/pdfLayout";
+import PdfDownload from "@components/PdfDownload";
 import { getEndpointMethods } from "@services/httpMethods";
 
-const GetMethodDocument = ({ data, openApiData, controller, controllers }) => {
-  const [allClassesRef, setAllClassesRef] = useState([]);
-
-  const handleGeneratePdf = () => {
-    const pdf = new jsPDF("p", "mm", "a4");
-    generateCover({ pdf, persianTitle: openApiData.persianTitle });
-    let indexList = [];
-    const setIndexList = (data) => {
-      indexList = [...indexList, data];
-    };
-    for (const [pathname, pathObject] of Object.entries(
-      controllers[controller],
-    )) {
+function GetControllerDocument({ data, openApiData, controller, controllers }) {
+  function renderDocument(pdf) {
+    const index = [];
+    for (const [pathname, pathObject] of Object.entries(controllers[controller])) {
       const [method] = getEndpointMethods(pathObject);
       if (!pathObject[method]?.responses) continue;
-
-      const mainInputClass =
-        pathObject[method].requestBody?.content?.["application/json"]?.schema
-          ?.$ref;
-      generatePdf({
-        pdf,
-        data,
-        openApiData,
-        method,
-        mainInputClass,
-        pathObject,
-        pathname,
-        allClassesRef,
-        setAllClassesRef,
-        controllerName: controller,
-        setIndexList,
-        indexList,
-      });
+      const mainInputClass = pathObject[method].requestBody?.content?.["application/json"]?.schema?.$ref;
+      index.push(generatePdf({
+        pdf, data, openApiData, method, mainInputClass, pathObject, pathname, controllerName: controller,
+      }));
     }
-    generateIndex({ pdf, indexList });
-    pdf.save(`${openApiData?.englishTitle}_${controller}.pdf`);
-  };
+    printIndex(pdf, index);
+  }
 
   return (
-    <Button variant="outline-primary" size="sm" onClick={handleGeneratePdf}>
-      <i className="bi bi-download" aria-hidden="true" />
+    <PdfDownload service={openApiData} scope={controller} renderDocument={renderDocument} variant="outline-primary">
       دریافت مستند
-    </Button>
+    </PdfDownload>
   );
-};
+}
 
-const mapStateToProps = (state) => {
-  return {
-    data: state.getData.data,
-    loading: state.getLoading.loading,
-    openApiData: state.getOpenApiData,
-  };
-};
-
-const mapDispatchToProps = (dispatch) => ({
-  actions: {
-    getData: () => {
-      dispatch(actionType.getData());
-    },
-    getLoading: () => {
-      dispatch(actionType.getLoading());
-    },
-  },
-});
-
-export default connect(mapStateToProps, mapDispatchToProps)(GetMethodDocument);
+export default connect((state) => ({
+  data: state.getData.data,
+  openApiData: state.getOpenApiData,
+}))(GetControllerDocument);

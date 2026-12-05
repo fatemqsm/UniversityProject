@@ -1,8 +1,10 @@
+import { useProject } from "@/project";
 import { connect } from "react-redux";
 import { Accordion } from "@containers";
 import getAllControllers from "@hooks/GetAllControllers";
 
 const Home = ({ data }) => {
+  const project = useProject();
   const { controllersObject, controllersList } = getAllControllers({ data });
   const endpointCount = Object.keys(data.paths).length;
 
@@ -10,8 +12,8 @@ const Home = ({ data }) => {
     <>
       <section className="docs-hero" aria-labelledby="docs-title">
         <div>
-          <h1 id="docs-title">سامانه مستندسازی API</h1>
-          <p>مسیرهای API را مرور کنید، جزئیات درخواست و پاسخ را ببینید و مستندات را به صورت PDF دریافت کنید.</p>
+          <h1 id="docs-title" dir="auto">{project.title || project.name}</h1>
+          {project.description && <p dir="auto">{project.description}</p>}
         </div>
         <dl className="docs-stats">
           <div>

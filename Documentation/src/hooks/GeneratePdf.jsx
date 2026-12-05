@@ -1,587 +1,73 @@
-import "jspdf-autotable";
-import moment from "jalali-moment";
-
-// project imports
-import VazirMedium from "@assets/fonts/Vazir-Medium.ttf";
-import bracesAsteriskIcon from "@assets/images/braces-asterisk-icon.png";
-import bracets from "@assets/images/bracets.png";
-import formIcon from "@assets/images/orange-pages.png";
-import theme from "@sass/abstracts/_variables.scss";
 import getSchemas from "@hooks/GetSchemas";
+import { printOperation, printTable } from "./pdfLayout";
 
-// ==============================|| ALL FUNCTIONS RELATED TO PDF GENERATION ||============================== //
+const referenceName = (reference) => reference?.split("/").pop();
+const schemaReference = (schema) => schema?.$ref ?? schema?.allOf?.[0]?.$ref ?? schema?.items?.$ref;
 
-const generateFormData = ({
-  allClassesRef,
-  setAllClassesRef,
-  pdf,
-  encoding,
-  data,
-}) => {
-  const classesList = [];
-  pdf.addImage(formIcon, "PNG", 195, 78, 5, 5);
-  pdf.text("form data", 193, 82, null, null, "right");
-  const enumData = Object.entries(encoding).map((item) => {
-    if (item[1]?.$ref) {
-      classesList.push(item[1]?.$ref);
-      return [`${item[1]?.$ref.split("/")[3]} کلاس `, item[0]];
+export function generatePdf({ pdf, data, openApiData, method, mainInputClass, pathObject, pathname, controllerName }) {
+  const operation = pathObject[method];
+  const title = operation.summary || pathname.replace("/api/", "");
+  const page = pdf.getNumberOfPages() + 1;
+  let y = printOperation(
+    pdf, title, method, pathname,
+    `${openApiData?.endpoint || ""}${controllerName || "{ControllerName}"}/{MethodName}`,
+  );
+  const printed = new Set();
+
+  const table = (heading, columns, rows, widths) => {
+    y = printTable(pdf, y, heading, columns, rows, widths);
+  };
+
+  function printSchema(reference) {
+    if (!reference || printed.has(reference)) return;
+    printed.add(reference);
+    const schema = getSchemas({ data, ref: reference });
+    const name = referenceName(reference);
+    if (schema?.properties) {
+      const properties = Object.entries(schema.properties);
+      if (!properties.length) return;
+      table(`ویژگی‌های کلاس ${name}`, ["نوع‌پذیری null", "شرح فیلد", "نوع فیلد", "نام فیلد"],
+        properties.map(([field, property]) => [
+          property?.nullable ? "بله" : "خیر",
+          property?.description,
+          referenceName(schemaReference(property)) ?? (property?.type === "number" ? "decimal" : property?.type),
+          field,
+        ]), [25, 61, 43, 45]);
+      properties.forEach(([, property]) => printSchema(schemaReference(property)));
     } else {
-      return [item[1]?.type, item[0]];
-    }
-  });
-  pdf.autoTable({
-    columns: ["نوع فیلد", "نام فیلد"],
-    body: enumData,
-    margin: { horizontal: 10 },
-    startY: 86,
-    bodyStyles: { valign: "top" },
-    styles: {
-      minCellHeight: 9,
-      halign: "center",
-      valign: "top",
-      fontSize: 10,
-      fontStyle: "Vazir",
-      font: "Vazir",
-      overflow: "linebreak",
-    },
-    columnStyles: {
-      0: { cellWidth: 50 },
-      1: { cellWidth: "auto" },
-    },
-    theme: "striped",
-    showHead: "everyPage",
-    // didDrawPage: function (data) {
-    //   // Header
-    //   pdf.setFontSize(20);
-    //   pdf.setTextColor(40);
-    //   // pdf.text("Report", data.settings.margin.left, 22);
-
-    //   // Footer
-    //   var str = "Page " + pdf.internal.getNumberOfPages();
-
-    //   pdf.setFontSize(10);
-
-    //   // jsPDF 1.4+ uses getWidth, <1.4 uses .width
-    //   var pageSize = pdf.internal.pageSize;
-    //   var pageHeight = pageSize.height
-    //     ? pageSize.height
-    //     : pageSize.getHeight();
-    //   pdf.text(str, data.settings.margin.left, pageHeight - 10);
-    // },
-  });
-  if (classesList.length > 0) {
-    classesList.map(
-      (classRef) =>
-        !allClassesRef.includes(classRef) &&
-        generateClassProperties({
-          allClassesRef,
-          setAllClassesRef,
-          pdf,
-          classRef,
-          data,
-        })
-    );
-  }
-};
-
-const generateEnum = ({ pdf, classProperties, classRef }) => {
-  pdf.addImage(bracets, "PNG", 195, pdf.lastAutoTable.finalY + 6, 6, 6);
-  pdf.text(
-    `${classRef.split("/")[3]} ورودی Enum `,
-    195,
-    pdf.lastAutoTable.finalY + 10,
-    null,
-    null,
-    "right"
-  );
-  const enumData = classProperties.enum.map((item, index) => {
-    return [
-      item,
-      classProperties["x-enum-descriptions"]?.[index] ?? "—",
-      classProperties["x-enum-varnames"]?.[index] ?? "—",
-    ];
-  });
-  pdf.autoTable({
-    columns: ["مقدار", "توضیحات", "نام"],
-    body: enumData,
-    margin: { horizontal: 10 },
-    startY: pdf.lastAutoTable.finalY + 13,
-    bodyStyles: { valign: "top" },
-    columnStyles: {
-      0: { cellWidth: 20 },
-      1: { cellWidth: 60 },
-      2: { cellWidth: "auto" },
-    },
-    styles: {
-      minCellHeight: 9,
-      halign: "center",
-      valign: "top",
-      fontSize: 10,
-      fontStyle: "Vazir",
-      font: "Vazir",
-      overflow: "linebreak",
-    },
-    theme: "striped",
-    showHead: "everyPage",
-    // didDrawPage: function (data) {
-    //   // Header
-    //   pdf.setFontSize(20);
-    //   pdf.setTextColor(40);
-    //   // pdf.text("Report", data.settings.margin.left, 22);
-
-    //   // Footer
-    //   var str = "Page " + pdf.internal.getNumberOfPages();
-
-    //   pdf.setFontSize(10);
-
-    //   // jsPDF 1.4+ uses getWidth, <1.4 uses .width
-    //   var pageSize = pdf.internal.pageSize;
-    //   var pageHeight = pageSize.height
-    //     ? pageSize.height
-    //     : pageSize.getHeight();
-    //   pdf.text(str, data.settings.margin.left, pageHeight - 10);
-    // },
-  });
-};
-
-const generateResponse = ({
-  allClassesRef,
-  setAllClassesRef,
-  pdf,
-  pathObject,
-  method,
-  data,
-}) => {
-  const responseObj = Object.entries(pathObject[method]?.responses);
-  const classesList = [];
-  const tableData = responseObj.map((item) => {
-    classesList.push(item[1]?.content?.["application/json"]?.schema?.$ref);
-    return [
-      "کلاس",
-      item[1]?.content?.["application/json"]?.schema?.$ref?.split("/")[3],
-      item[1]?.description,
-      item[0],
-    ];
-  });
-  pdf.setTextColor(theme.blue);
-  pdf.text(
-    "پارامترهای خروجی •",
-    200,
-    pdf?.lastAutoTable?.finalY ? pdf.lastAutoTable.finalY + 30 : 72,
-    null,
-    null,
-    "right"
-  );
-  pdf.setTextColor(theme.black);
-  pdf.autoTable({
-    columns: ["نوع خروجی", "خروجی", "شرح", "status"],
-    body: tableData,
-    margin: { top: 10 },
-    bodyStyles: { valign: "top" },
-    columnStyles: {
-      0: { cellWidth: 20 },
-      1: { cellWidth: 50 },
-      2: { cellWidth: "auto" },
-      3: { cellWidth: 20 },
-    },
-    startY: pdf?.lastAutoTable?.finalY ? pdf.lastAutoTable.finalY + 33 : 82,
-    styles: {
-      minCellHeight: 9,
-      halign: "center",
-      valign: "top",
-      fontSize: 10,
-      fontStyle: "Vazir",
-      font: "Vazir",
-    },
-    theme: "striped",
-    showHead: "everyPage",
-  });
-  if (classesList.length > 0) {
-    classesList.map(
-      (classRef) =>
-        !allClassesRef.includes(classRef) &&
-        generateClassProperties({
-          allClassesRef,
-          setAllClassesRef,
-          pdf,
-          classRef,
-          data,
-        })
-    );
-  }
-};
-
-const generateClassProperties = ({
-  pdf,
-  classRef,
-  allClassesRef,
-  setAllClassesRef,
-  prevClasseRef = allClassesRef,
-  data,
-}) => {
-  if (
-    !!classRef &&
-    prevClasseRef.filter((item) => item == classRef)?.length !== 2
-  ) {
-    let finalY = pdf.lastAutoTable.finalY;
-    pdf.addImage(bracesAsteriskIcon, "PNG", 195, finalY + 17, 5, 5);
-
-    pdf.text(
-      `${classRef.split("/")[3]} ویژگی های کلاس `,
-      195,
-      finalY + 20,
-      null,
-      null,
-      "right"
-    );
-    const classProperties = getSchemas({ data, ref: classRef });
-    if (!!classProperties?.properties) {
-      const refrences = [];
-      const tableData = Object.entries(classProperties?.properties).map(
-        (item) => {
-          const schema = item[1];
-          const reference =
-            schema?.$ref ?? schema?.allOf?.[0]?.$ref ?? schema?.items?.$ref;
-          if (reference && !allClassesRef.includes(reference)) {
-            refrences.push(reference);
-          }
-
-          return [
-            schema?.nullable ? "بله" : "خیر",
-            schema?.description,
-            reference
-              ? reference.split("/")[3]
-              : schema?.type === "number" ? "decimal" : schema?.type,
-            item[0],
-          ];
-        }
-      );
-      if (tableData?.length > 0) {
-        pdf.autoTable({
-          columns: ["is nullable", "شرح فیلد", "نوع فیلد", "نام فیلد"],
-          body: tableData,
-          margin: { top: 10 },
-          bodyStyles: { valign: "top" },
-          columnStyles: {
-            0: { cellWidth: 20 },
-            1: { cellWidth: 40 },
-            2: { cellWidth: 40 },
-            3: { cellWidth: "auto" },
-          },
-          startY: pdf.lastAutoTable.finalY + 23.5,
-          styles: {
-            minCellHeight: 9,
-            halign: "center",
-            valign: "top",
-            fontSize: 10,
-            fontStyle: "Vazir",
-            font: "Vazir",
-            overflow: "linebreak",
-          },
-          theme: "striped",
-          showHead: "everyPage",
-        });
-        if (refrences.length !== 0) {
-          refrences.map((item) => {
-            if (allClassesRef.includes(item)) {
-              return;
-            } else {
-              generateClassProperties({
-                pdf,
-                allClassesRef,
-                setAllClassesRef,
-                classRef: item,
-                prevClasseRef: [...prevClasseRef, item],
-                data,
-              });
-            }
-          });
-        }
-      }
-    } else {
-      pdf.autoTable({
-        columns: ["نوع فیلد"],
-        body: [[classProperties?.type]],
-        margin: { top: 10 },
-        startY: pdf.lastAutoTable.finalY + 23.5,
-        columnStyles: {
-          0: { cellWidth: "auto" },
-        },
-        styles: {
-          minCellHeight: 9,
-          halign: "center",
-          valign: "top",
-          fontSize: 10,
-          fontStyle: "Vazir",
-          font: "Vazir",
-        },
-        theme: "striped",
-        showHead: "everyPage",
-      });
-      if (!!classProperties?.enum) {
-        generateEnum({ pdf, classProperties, classRef });
+      table(`ویژگی‌های کلاس ${name}`, ["نوع فیلد"], [[schema?.type]], [174]);
+      if (schema?.enum) {
+        table(`مقادیر Enum در ${name}`, ["مقدار", "توضیحات", "نام"],
+          schema.enum.map((value, index) => [
+            value, schema["x-enum-descriptions"]?.[index] ?? "—", schema["x-enum-varnames"]?.[index] ?? "—",
+          ]), [25, 89, 60]);
       }
     }
-  } else {
-    setAllClassesRef([...new Set([...allClassesRef, ...prevClasseRef])]);
-  }
-};
-
-const generateCover = ({ pdf, persianTitle }) => {
-  pdf.addFont(VazirMedium, "Vazir", "normal");
-  pdf.setFont("Vazir"); // set font
-  pdf.setFontSize(11);
-
-  const date = moment().locale("fa").format("YYYY/MM/DD");
-  pdf.text(date, 10, 13);
-  pdf.setFontSize(9);
-
-  pdf.text("بسمه تعالی", 105, 30, null, null, "center");
-  pdf.setFontSize(22);
-
-  pdf.text("سامانه مستندسازی API", 105, 80, { align: "center" });
-  pdf.setLineWidth(0.1);
-  pdf.line(10, 125, 200, 125);
-  pdf.setFontSize(14);
-
-  pdf.text(` راهنمای ${persianTitle}`, 105, 135, null, null, "center");
-  pdf.setLineWidth(0.1);
-  pdf.line(10, 145, 200, 145);
-  pdf.setFontSize(12);
-
-  pdf.setTextColor(theme.blue);
-
-  pdf.text(date, 105, 260, null, null, "center");
-  pdf.setFontSize(10);
-};
-
-// ایجاد صفحات فهرست
-const generateIndex = ({ pdf, indexList }) => {
-  const howManyPagesAreIndex =
-    indexList?.length > 0 ? Math.ceil((indexList?.length - 1) / 25) : 1;
-  let counterPageGeneration = 0;
-  indexList.map((item, index) => {
-    // بعد از هر 25 سرویس یک صفحه جدید با بوردر و هدر ایجاد می کند.
-    if (index % 25 === 0) {
-      pdf.addPage("a4", "p");
-
-      pdf.setFontSize(16);
-      pdf.setTextColor(theme.blue);
-      pdf.text("فــهرســـت", 105, 20, null, null, "center");
-      pdf.setTextColor(theme.black);
-      pdf.setFontSize(10);
-
-      pdf.rect(
-        5,
-        10,
-        pdf.internal.pageSize.width - 10,
-        pdf.internal.pageSize.height - 20,
-        "S"
-      );
-      pdf.movePage(
-        pdf.internal.getNumberOfPages(),
-        2 + counterPageGeneration++
-      );
-    }
-    pdf.setFontSize(10);
-    pdf.setTextColor(theme.blue);
-    pdf.text(
-      ` . ${index + 1}`,
-      190,
-      40 + (index % 25) * 10,
-      null,
-      null,
-      "right"
-    );
-    pdf.setTextColor(theme.black);
-    pdf.setFontSize(10);
-    pdf.textWithLink(item?.methodName, 183, 40 + (index % 25) * 10, {
-      pageNumber: item?.pageNumber + howManyPagesAreIndex,
-      align: "right",
-    });
-    pdf.textWithLink(
-      JSON.stringify(item?.pageNumber + howManyPagesAreIndex),
-      20,
-      40 + (index % 25) * 10,
-      {
-        pageNumber: item?.pageNumber + howManyPagesAreIndex,
-      }
-    );
-  });
-};
-
-const generatePdf = ({
-  pdf,
-  data,
-  openApiData,
-  method,
-  mainInputClass,
-  pathObject,
-  pathname,
-  allClassesRef,
-  setAllClassesRef,
-  controllerName,
-  setIndexList = () => {},
-  indexList = [],
-}) => {
-  console.log(mainInputClass);
-  pdf.addPage("a4", "p");
-
-  pdf.setTextColor(theme.blue);
-  pdf.text(":آدرس وب سرویس", 200, 17, null, null, "right");
-  pdf.text(
-    `${openApiData?.endpoint}${
-      controllerName ? controllerName : `{ ControllerName }`
-    }/{MethodName} `,
-    10,
-    25,
-    null,
-    null,
-    "left"
-  );
-  pdf.setDrawColor(theme.blue);
-  pdf.setLineWidth(0.1);
-  pdf.line(10, 35, 200, 35);
-  pdf.line(10, 35.5, 200, 35.5);
-
-  pdf.setFontSize(15);
-  pdf.setTextColor(theme.blue);
-  pdf.text(` . ${indexList.length + 1}`, 200, 46.5, null, null, "right");
-
-  pdf.setFontSize(11);
-  pdf.setTextColor(theme.black);
-  pdf.text(
-    !!pathObject[method]?.summary
-      ? pathObject[method]?.summary
-      : pathname.replace("/api/", ""),
-    190,
-    46,
-    null,
-    null,
-    "right"
-  );
-
-  pdf.text(pathname.replace("/api/", ""), 10, 54, null, null, "left");
-  pdf.text(`method: ${method}`, 10, 62, null, null, "left");
-  setIndexList({
-    methodName: !!pathObject[method]?.summary
-      ? pathObject[method]?.summary
-      : pathname.replace("/api/", ""),
-    pageNumber: pdf.internal.getCurrentPageInfo().pageNumber,
-  });
-
-  if (method === "post") {
-  }
-  if (!!mainInputClass && typeof mainInputClass !== "object") {
-    pdf.setTextColor(theme.blue);
-    pdf.text("پارامترهای ورودی •", 200, 72, null, null, "right");
-    pdf.setTextColor(theme.black);
-
-    if (!!mainInputClass) {
-      pdf.autoTable({
-        columns: ["شرح فیلد", "نام فیلد", "نوع فیلد"],
-        body: [[
-          pathObject[method]?.requestBody?.description ?? "داده‌های ورودی عملیات",
-          "inputModel",
-          mainInputClass?.split("/")[3],
-        ]],
-        margin: { top: 75 },
-        bodyStyles: { valign: "top" },
-        columnStyles: {
-          0: { cellWidth: 50 },
-          1: { cellWidth: 50 },
-          2: { cellWidth: "auto" },
-        },
-        styles: {
-          valign: "top",
-          minCellHeight: 9,
-          halign: "center",
-          fontSize: 10,
-          fontStyle: "Vazir",
-          font: "Vazir",
-          overflow: "linebreak",
-        },
-        theme: "striped",
-        showHead: "everyPage",
-      });
-      !allClassesRef.includes(mainInputClass) &&
-        generateClassProperties({
-          pdf,
-          classRef: mainInputClass,
-          data,
-          allClassesRef,
-          setAllClassesRef,
-        });
-    }
-  } else if (!!pathObject[method]?.parameters) {
-    pdf.setTextColor(theme.blue);
-    pdf.text(" های ورودی Query Params •", 200, 72, null, null, "right");
-    const classesList = [];
-    pdf.setTextColor(theme.black);
-
-    const queryParams = pathObject[method].parameters.map((item) => {
-      classesList.push(item?.schema?.$ref);
-      return [
-        item.description,
-        item.name,
-        item.schema?.$ref?.split("/")[3] ?? item.schema?.type,
-      ];
-    });
-    pdf.autoTable({
-      columns: ["شرح فیلد", "نام فیلد", "نوع فیلد"],
-      body: queryParams,
-      bodyStyles: { valign: "top" },
-      margin: { top: 10 },
-      startY: 75,
-      columnStyles: {
-        0: { cellWidth: 50 },
-        1: { cellWidth: "auto" },
-      },
-      styles: {
-        minCellHeight: 9,
-        halign: "center",
-        valign: "top",
-        fontSize: 10,
-        fontStyle: "Vazir",
-        font: "Vazir",
-      },
-      theme: "striped",
-      showHead: "everyPage",
-    });
-    if (classesList.length !== 0) {
-      classesList.map((item) => {
-        !allClassesRef.includes(item) &&
-          generateClassProperties({
-            allClassesRef,
-            setAllClassesRef,
-            pdf,
-            classRef: item,
-            data,
-          });
-      });
-    }
-  } else if (
-    !!pathObject[method].requestBody?.content["multipart/form-data"]?.encoding
-  ) {
-    generateFormData({
-      allClassesRef,
-      setAllClassesRef,
-      pdf,
-      encoding:
-        pathObject[method].requestBody?.content["multipart/form-data"]?.schema
-          ?.properties,
-      data,
-    });
   }
 
-  generateResponse({
-    allClassesRef,
-    setAllClassesRef,
-    pdf,
-    pathObject,
-    method,
-    data,
-  });
-};
+  const multipart = operation.requestBody?.content?.["multipart/form-data"];
+  if (typeof mainInputClass === "string" && mainInputClass) {
+    table("پارامترهای ورودی", ["شرح فیلد", "نام فیلد", "نوع فیلد"],
+      [[operation.requestBody?.description ?? "داده‌های ورودی عملیات", "inputModel", referenceName(mainInputClass)]],
+      [78, 42, 54]);
+    printSchema(mainInputClass);
+  } else if (operation.parameters) {
+    table("پارامترهای ورودی", ["شرح فیلد", "نام فیلد", "نوع فیلد"],
+      operation.parameters.map(({ description, name, schema }) => [description, name, referenceName(schema?.$ref) ?? schema?.type]),
+      [78, 48, 48]);
+    operation.parameters.forEach(({ schema }) => printSchema(schema?.$ref));
+  } else if (multipart?.schema?.properties) {
+    const fields = Object.entries(multipart.schema.properties);
+    table("داده‌های فرم", ["نوع فیلد", "نام فیلد"],
+      fields.map(([field, schema]) => [referenceName(schema.$ref) ?? schema.type, field]), [87, 87]);
+    fields.forEach(([, schema]) => printSchema(schema.$ref));
+  }
 
-export { generatePdf, generateCover, generateIndex };
+  const responses = Object.entries(operation.responses || {});
+  const responseRef = (response) => response?.content?.["application/json"]?.schema?.$ref;
+  table("پارامترهای خروجی", ["نوع خروجی", "خروجی", "شرح", "وضعیت"],
+    responses.map(([status, response]) => ["کلاس", referenceName(responseRef(response)), response.description, status]),
+    [25, 48, 79, 22]);
+  responses.forEach(([, response]) => printSchema(responseRef(response)));
+  return { title, page };
+}
